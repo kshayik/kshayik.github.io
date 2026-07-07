@@ -1,0 +1,25 @@
+title: Kshayik Champawat | Engineering Portfolio
+email: ksha.champ2004@gmail.com
+description: >-
+  Portfolio of Kshayik Champawat. 3rd-year Mechanical Engineering student at BITS Pilani, Goa Campus (Class of 2027).
+  Passionate about robotics, vehicle dynamics, and advanced materials.
+baseurl: ""
+url: ""
+
+# MESGRO Theme Specific Configuration
+theme: jekyll-theme-mesgro
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+author:
+  name: Kshayik Champawat
+  bio: 3rd-year Mechanical Engineering student at BITS Pilani, Goa Campus. Passionate about robotics, vehicle dynamics, and 4D printing.
+  skills: 
+    - SolidWorks (CAD)
+    - ANSYS (Structural & Thermal Analysis)
+    - MATLAB
+    - Python
+    - Robotics Architecture
+    - Vehicle Dynamics
+    - 4D Printing

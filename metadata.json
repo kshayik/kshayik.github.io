@@ -1,0 +1,8 @@
+{
+  "name": "Kshayik Champawat Portfolio",
+  "description": "Professional engineering portfolio built for Kshayik Champawat. Contains Jekyll and Markdown configuration files for the MESGRO theme.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
