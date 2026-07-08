@@ -4,7 +4,7 @@
  */
 
 import { useState } from 'react';
-import { ArrowLeft, Box, Code, LineChart, FileSpreadsheet, Mail, User, Linkedin, Check } from 'lucide-react';
+import { ArrowLeft, Box, LineChart, FileSpreadsheet, Mail, User, Linkedin, Check } from 'lucide-react';
 
 type Project = {
   id: string;
