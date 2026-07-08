@@ -4,7 +4,7 @@
  */
 
 import { useState } from 'react';
-import { ArrowLeft, Box, Code, LineChart, FileSpreadsheet } from 'lucide-react';
+import { ArrowLeft, Box, Code, LineChart, FileSpreadsheet, Mail, User, Linkedin, Check } from 'lucide-react';
 
 type Project = {
   id: string;
@@ -95,6 +95,20 @@ const projects: Project[] = [
 
 export default function App() {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText("ksha.champ2004@gmail.com");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   const renderVisualization = (type: string) => {
     switch (type) {
@@ -168,97 +182,53 @@ export default function App() {
   };
 
   return (
-    <div className="bg-[#0F1113] text-[#E0E0E0] w-full h-screen flex flex-col font-sans overflow-hidden">
+    <div className="bg-[#0F1113] text-[#E0E0E0] w-full min-h-screen flex flex-col font-sans">
       {/* Top Navigation Bar */}
-      <nav className="h-14 border-b border-[#333] flex items-center px-6 justify-between bg-[#151719] shrink-0">
+      <nav className="h-14 border-b border-[#333] flex items-center px-6 justify-between bg-[#151719] fixed w-full top-0 z-50">
         <div className="flex items-center gap-4">
-          <span className="font-bold tracking-tighter text-blue-400 text-xl">MESGRO_PORTFOLIO</span>
-          <span className="text-[#666] text-xs font-mono border border-[#333] px-2 py-0.5 rounded">v2.4.0-stable</span>
+          <span className="font-bold tracking-tighter text-blue-400 text-xl">KSHAYIK'S PORTFOLIO</span>
         </div>
         <div className="hidden md:flex gap-6 text-xs font-medium uppercase tracking-widest text-[#AAA]">
           <span 
-            className={`cursor-pointer transition-colors ${!activeProject ? 'text-blue-400 border-b border-blue-400 pb-1' : 'hover:text-white'}`}
-            onClick={() => setActiveProject(null)}
+            className="cursor-pointer transition-colors hover:text-white"
+            onClick={() => { setActiveProject(null); setTimeout(() => scrollToSection('dashboard'), 100); }}
           >
             Dashboard
           </span>
-          <span className="hover:text-white cursor-pointer transition-colors">Projects</span>
-          <span className="hover:text-white cursor-pointer transition-colors">Engineering Log</span>
-          <span className="hover:text-white cursor-pointer transition-colors">Contact</span>
+          <span 
+            className="cursor-pointer transition-colors hover:text-white"
+            onClick={() => { setActiveProject(null); setTimeout(() => scrollToSection('projects'), 100); }}
+          >
+            Projects
+          </span>
+          <span 
+            className="cursor-pointer transition-colors hover:text-white"
+            onClick={() => { setActiveProject(null); setTimeout(() => scrollToSection('resume'), 100); }}
+          >
+            Resume
+          </span>
+          <span 
+            className="cursor-pointer transition-colors hover:text-white"
+            onClick={() => { setActiveProject(null); setTimeout(() => scrollToSection('contact'), 100); }}
+          >
+            Contact
+          </span>
         </div>
       </nav>
 
-      <div className="flex flex-1 overflow-hidden flex-col md:flex-row">
-        {/* Sidebar: Profile & Config - Hidden when activeProject exists for a cleaner detail view */}
-        {!activeProject && (
-          <aside className="w-full md:w-64 lg:w-72 border-b md:border-b-0 md:border-r border-[#333] flex flex-col p-6 bg-[#0A0C0E] overflow-y-auto shrink-0">
-            <div className="mb-8">
-              <h1 className="text-lg font-bold text-white">Kshayik Champawat</h1>
-              <p className="text-xs text-blue-500 font-mono mt-1">Mechanical Engineering | BITS Pilani</p>
-              <div className="mt-4 p-3 bg-[#151719] border border-[#222] rounded">
-                <p className="text-[10px] leading-relaxed text-[#888]">
-                  3rd-year student at BITS Pilani, Goa. Specialized in robotics, vehicle dynamics, and 4D Printing. Class of 2027.
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-[10px] uppercase tracking-widest text-[#555] font-bold mb-3">_config.yml</h3>
-                <div className="font-mono text-[10px] text-green-400 space-y-1 opacity-80 bg-black/30 p-2 rounded">
-                  <p>name: K. Champawat</p>
-                  <p>theme: mesgro-v2</p>
-                  <p>3d_renderer: gltf-v2</p>
-                  <p>plot_engine: plotly</p>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="text-[10px] uppercase tracking-widest text-[#555] font-bold mb-3">Core Competencies</h3>
-                <div className="flex flex-wrap gap-2">
-                  <span className="bg-[#1A1C1E] px-2 py-1 text-[9px] border border-[#333] rounded text-[#BBB]">SolidWorks</span>
-                  <span className="bg-[#1A1C1E] px-2 py-1 text-[9px] border border-[#333] rounded text-[#BBB]">ANSYS</span>
-                  <span className="bg-[#1A1C1E] px-2 py-1 text-[9px] border border-[#333] rounded text-[#BBB]">MATLAB</span>
-                  <span className="bg-[#1A1C1E] px-2 py-1 text-[9px] border border-[#333] rounded text-[#BBB]">Python</span>
-                  <span className="bg-[#1A1C1E] px-2 py-1 text-[9px] border border-[#333] rounded text-[#BBB]">Robotics</span>
-                </div>
-              </div>
-            </div>
-          </aside>
-        )}
-
-        {/* Main Content Area */}
-        {!activeProject ? (
-          <main className="flex-1 p-6 grid grid-cols-1 xl:grid-cols-2 grid-rows-none xl:grid-rows-2 gap-6 bg-[#0F1113] overflow-y-auto">
-            {projects.map((project) => (
-              <div 
-                key={project.id}
-                onClick={() => setActiveProject(project)}
-                className="relative bg-[#151719] border border-[#333] rounded-lg overflow-hidden cursor-pointer group hover:border-[#666] transition-all duration-300 min-h-[200px] shadow-sm hover:shadow-lg flex flex-col justify-end"
-              >
-                <img 
-                  src={project.image} 
-                  alt={project.title} 
-                  className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-105 transition-all duration-500" 
-                />
-                <div className="relative z-10 bg-gradient-to-t from-[#0A0C0E] via-[#0A0C0E]/80 to-transparent p-6 pt-24 mt-auto w-full">
-                  <span className={`text-[9px] ${project.tagBg} ${project.tagColor} px-2 py-0.5 rounded border ${project.tagBorder} inline-block mb-2 font-mono uppercase tracking-widest`}>
-                    {project.tag}
-                  </span>
-                  <h2 className="font-bold text-lg text-white group-hover:text-blue-400 transition-colors drop-shadow-md">{project.title}</h2>
-                </div>
-              </div>
-            ))}
-          </main>
-        ) : (
-          <main className="flex-1 p-6 bg-[#0F1113] overflow-y-auto">
+      <div className="flex flex-1 flex-col pt-14">
+        {activeProject ? (
+          <main className="flex-1 p-6 bg-[#0F1113] min-h-[calc(100vh-3.5rem)]">
             <div className="max-w-4xl mx-auto pb-12">
               <button 
-                onClick={() => setActiveProject(null)}
+                onClick={() => {
+                  setActiveProject(null);
+                  setTimeout(() => scrollToSection('projects'), 100);
+                }}
                 className="flex items-center gap-2 text-[#888] hover:text-white transition-colors mb-8 text-sm font-medium"
               >
                 <ArrowLeft size={16} />
-                Back to Dashboard
+                Back to Projects
               </button>
 
               {/* Detail Header */}
@@ -312,11 +282,105 @@ export default function App() {
               </div>
             </div>
           </main>
+        ) : (
+          <main className="flex-1 bg-[#0F1113]">
+            {/* Dashboard Section */}
+            <section id="dashboard" className="scroll-mt-14 min-h-[calc(100vh-3.5rem)] flex flex-col items-center justify-center text-center p-6 border-b border-[#333]">
+              {/* Photo Placeholder */}
+              <div className="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-[#222] bg-[#151719] flex items-center justify-center mb-6 shadow-xl relative overflow-hidden group cursor-pointer hover:border-[#444] transition-all">
+                <User className="text-[#333] group-hover:text-[#555] transition-colors" size={48} />
+                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-[10px] font-mono text-white">ADD_PHOTO</span>
+                </div>
+              </div>
+
+              <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">Kshayik Champawat</h1>
+              <h2 className="text-sm md:text-base text-blue-500 font-mono mb-6">Mechanical Engineering | BITS Pilani</h2>
+              
+              <p className="text-sm md:text-base text-[#AAA] leading-relaxed mb-8 max-w-2xl">
+                3rd-year student at BITS Pilani, Goa Campus (Class of 2027). Specialized in robotics, vehicle dynamics, and 4D Printing. Passionate about exploring the intersection of mechanical design and cutting-edge automation.
+              </p>
+
+              <div className="flex flex-wrap justify-center gap-4">
+                <button 
+                  onClick={handleCopyEmail}
+                  className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded text-sm font-medium transition-all hover:scale-105 active:scale-95 shadow-lg shadow-blue-900/20"
+                >
+                  {copied ? <Check size={16} /> : <Mail size={16} />}
+                  {copied ? "Email Copied!" : "Copy Email"}
+                </button>
+                <a 
+                  href="https://www.linkedin.com/in/kshayik-champawat-2924762b3/" 
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2 bg-[#0A66C2] hover:bg-[#004182] text-white px-6 py-3 rounded text-sm font-medium transition-all hover:scale-105 active:scale-95 shadow-lg shadow-blue-900/20"
+                >
+                  <Linkedin size={16} />
+                  LinkedIn
+                </a>
+              </div>
+            </section>
+
+            {/* Projects Section */}
+            <section id="projects" className="scroll-mt-14 min-h-screen p-6 py-16 border-b border-[#333] flex flex-col items-center">
+              <h2 className="text-3xl font-bold text-white mb-10 text-center w-full">Projects</h2>
+              <div className="flex flex-col gap-10 w-full max-w-4xl mx-auto">
+                {projects.map((project) => (
+                  <div 
+                    key={project.id}
+                    onClick={() => setActiveProject(project)}
+                    className="relative bg-[#151719] border border-[#333] rounded-lg overflow-hidden cursor-pointer group hover:border-[#666] transition-all duration-300 min-h-[400px] shadow-sm hover:shadow-lg flex flex-col justify-end"
+                  >
+                    <img 
+                      src={project.image} 
+                      alt={project.title} 
+                      className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-105 transition-all duration-500" 
+                    />
+                    <div className="relative z-10 bg-gradient-to-t from-[#0A0C0E] via-[#0A0C0E]/80 to-transparent p-6 pt-24 mt-auto w-full">
+                      <h2 className="font-bold text-xl text-white group-hover:text-blue-400 transition-colors drop-shadow-md">{project.title}</h2>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Resume Section */}
+            <section id="resume" className="scroll-mt-14 min-h-[50vh] p-6 py-16 flex flex-col items-center justify-center text-center border-b border-[#333]">
+              <h2 className="text-3xl font-bold text-white mb-4">Resume</h2>
+              <p className="text-[#AAA] mb-8">My resume is currently being updated and will be available here soon.</p>
+            </section>
+
+            {/* Contact Section */}
+            <section id="contact" className="scroll-mt-14 min-h-[50vh] p-6 py-16 flex flex-col items-center justify-center text-center">
+              <h2 className="text-3xl font-bold text-white mb-6">Contact</h2>
+              <p className="text-[#AAA] mb-8 max-w-xl leading-relaxed">
+                I'm currently open to new opportunities and collaborations. Feel free to reach out to me via email or connect with me on LinkedIn!
+              </p>
+              <div className="flex flex-wrap justify-center gap-4">
+                <button 
+                  onClick={handleCopyEmail}
+                  className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded text-sm font-medium transition-all hover:scale-105 active:scale-95 shadow-lg shadow-blue-900/20"
+                >
+                  {copied ? <Check size={16} /> : <Mail size={16} />}
+                  {copied ? "Email Copied!" : "Copy Email"}
+                </button>
+                <a 
+                  href="https://www.linkedin.com/in/kshayik-champawat-2924762b3/" 
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2 bg-[#0A66C2] hover:bg-[#004182] text-white px-6 py-3 rounded text-sm font-medium transition-all hover:scale-105 active:scale-95 shadow-lg shadow-blue-900/20"
+                >
+                  <Linkedin size={16} />
+                  LinkedIn
+                </a>
+              </div>
+            </section>
+          </main>
         )}
       </div>
 
       {/* Footer Bar */}
-      <footer className="h-8 shrink-0 bg-[#0A0C0E] border-t border-[#333] flex items-center px-6 justify-between text-[9px] font-mono text-[#555]">
+      <footer className="h-8 shrink-0 bg-[#0A0C0E] border-t border-[#333] flex items-center px-6 justify-between text-[9px] font-mono text-[#555] relative z-10">
         <div className="flex gap-4">
           <span>SYSTEM_STATUS: NOMINAL</span>
           <span>LATENCY: 12ms</span>
@@ -329,4 +393,3 @@ export default function App() {
     </div>
   );
 }
-
