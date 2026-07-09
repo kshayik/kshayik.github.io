@@ -4,7 +4,7 @@
  */
 
 import { useState } from 'react';
-import { ArrowLeft, Box, LineChart, FileSpreadsheet, Mail, User, Linkedin, Check } from 'lucide-react';
+import { ArrowLeft, Box, LineChart, FileSpreadsheet, Mail, User, Linkedin, Check, Download, FileText } from 'lucide-react';
 
 type Project = {
   id: string;
@@ -346,8 +346,29 @@ export default function App() {
 
             {/* Resume Section */}
             <section id="resume" className="scroll-mt-14 min-h-[50vh] p-6 py-16 flex flex-col items-center justify-center text-center border-b border-[#333]">
-              <h2 className="text-3xl font-bold text-white mb-4">Resume</h2>
-              <p className="text-[#AAA] mb-8">My resume is currently being updated and will be available here soon.</p>
+              <h2 className="text-3xl font-bold text-white mb-6">Resume</h2>
+              <p className="text-[#AAA] mb-8 max-w-xl leading-relaxed">
+                You can view or download my latest resume below.
+              </p>
+              <div className="flex flex-wrap justify-center gap-4">
+                <a 
+                  href="/resume.pdf" 
+                  target="_blank" 
+                  rel="noreferrer"
+                  className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded text-sm font-medium transition-all hover:scale-105 active:scale-95 shadow-lg shadow-blue-900/20"
+                >
+                  <FileText size={16} />
+                  View Resume
+                </a>
+                <a 
+                  href="/resume.pdf" 
+                  download="Kshayik_Champawat_Resume.pdf"
+                  className="flex items-center gap-2 bg-[#151719] hover:bg-[#222] border border-[#333] text-white px-6 py-3 rounded text-sm font-medium transition-all hover:scale-105 active:scale-95 shadow-lg"
+                >
+                  <Download size={16} />
+                  Download
+                </a>
+              </div>
             </section>
 
             {/* Contact Section */}
