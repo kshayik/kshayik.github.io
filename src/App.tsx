@@ -301,24 +301,7 @@ export default function App() {
                 3rd-year student at BITS Pilani, Goa Campus (Class of 2027). Specialized in robotics, vehicle dynamics, and 4D Printing. Passionate about exploring the intersection of mechanical design and cutting-edge automation.
               </p>
 
-              <div className="flex flex-wrap justify-center gap-4">
-                <button 
-                  onClick={handleCopyEmail}
-                  className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded text-sm font-medium transition-all hover:scale-105 active:scale-95 shadow-lg shadow-blue-900/20"
-                >
-                  {copied ? <Check size={16} /> : <Mail size={16} />}
-                  {copied ? "Email Copied!" : "Copy Email"}
-                </button>
-                <a 
-                  href="https://www.linkedin.com/in/kshayik-champawat-2924762b3/" 
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 bg-[#0A66C2] hover:bg-[#004182] text-white px-6 py-3 rounded text-sm font-medium transition-all hover:scale-105 active:scale-95 shadow-lg shadow-blue-900/20"
-                >
-                  <Linkedin size={16} />
-                  LinkedIn
-                </a>
-              </div>
+
             </section>
 
             {/* Projects Section */}
