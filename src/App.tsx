@@ -236,12 +236,9 @@ export default function App() {
                 <div className="w-full lg:w-2/5 h-[300px] md:h-[420px] rounded-lg overflow-hidden border border-[#333] shadow-lg bg-[#0A0C0E]">
                   <img src={activeProject.image} alt={activeProject.title} className="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-500" />
                 </div>
-                
+
                 <div className="w-full lg:w-3/5 flex flex-col justify-center">
                   <div>
-                    <span className={`text-[10px] ${activeProject.tagBg} ${activeProject.tagColor} px-2 py-1 rounded border ${activeProject.tagBorder} inline-block mb-6 font-mono uppercase tracking-widest`}>
-                      {activeProject.tag}
-                    </span>
                     <h1 className="text-3xl md:text-4xl font-bold text-white mb-6 tracking-tight">{activeProject.title}</h1>
                     <p className="text-[#AAA] text-base leading-relaxed">{activeProject.description}</p>
                   </div>
@@ -288,20 +285,23 @@ export default function App() {
         ) : (
           <main className="flex-1 bg-[#0F1113]">
             {/* Dashboard Section */}
-            <section id="dashboard" className="scroll-mt-14 min-h-[calc(100vh-3.5rem)] flex flex-col items-center justify-center text-center p-6 border-b border-[#333]">
+            <section id="dashboard" className="scroll-mt-14 min-h-[calc(100vh-3.5rem)] flex flex-col items-center justify-center text-center p-4 md:p-6 border-b border-[#333]">
               {/* Profile Photo */}
-              <div className="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-[#222] bg-[#151719] flex items-center justify-center mb-6 shadow-xl relative overflow-hidden group cursor-pointer hover:border-[#444] transition-all">
+              <div className="w-24 h-24 md:w-32 md:h-32 rounded-full border-4 border-[#222] bg-[#151719] flex items-center justify-center mb-3 shadow-xl relative overflow-hidden group cursor-pointer hover:border-[#444] transition-all">
                 <img src="/profile.jpg" alt="Profile" className="w-full h-full object-cover" />
               </div>
 
-              <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">Kshayik Champawat</h1>
-              <h2 className="text-sm md:text-base text-blue-500 font-mono mb-6">Mechanical Engineering | BITS Pilani</h2>
+              <h1 className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-tight">Kshayik Champawat</h1>
+              <h2 className="text-sm md:text-base text-blue-500 font-mono mb-4">Mechanical Engineering | BITS Pilani</h2>
 
-              <p className="text-sm md:text-base text-[#AAA] leading-relaxed mb-8 max-w-2xl">
-                3rd-year student at BITS Pilani, Goa Campus (Class of 2027). Specialized in robotics, vehicle dynamics, and 4D Printing. Passionate about exploring the intersection of mechanical design and cutting-edge automation.
-              </p>
-
-
+              <div className="text-sm md:text-base text-[#AAA] leading-relaxed mb-4 max-w-2xl space-y-3 text-left">
+                <p>
+                  Hi there, welcome to my space! My name is Kshayik. As a mechanical engineer from BITS Pilani, Goa, my true passion lies in robotics and automotive design. I love the entire process of building robots, bringing them to life, and working through complex challenges.
+                </p>
+                <p>
+                  When I'm not building things, you can catch me swimming in sweetwater lakes, playing football, watching movies, or gaming (always up for FIFA ). Enjoy taking a look around!
+                </p>
+              </div>
             </section>
 
             {/* Projects Section */}
@@ -309,20 +309,19 @@ export default function App() {
               <h2 className="text-3xl font-bold text-white mb-10 text-center w-full">Projects</h2>
               <div className="flex flex-col gap-10 w-full max-w-4xl mx-auto">
                 {projects.map((project) => (
-                  <div 
+                  <div
                     key={project.id}
                     onClick={() => setActiveProject(project)}
                     className="bg-[#151719] border border-[#333] rounded-lg overflow-hidden cursor-pointer group hover:border-[#666] transition-all duration-300 shadow-sm hover:shadow-lg flex flex-col md:flex-row min-h-[400px]"
                   >
                     <div className="md:w-2/5 relative bg-[#0A0C0E] overflow-hidden min-h-[300px] md:min-h-full">
-                       <img 
-                         src={project.image} 
-                         alt={project.title} 
-                         className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" 
-                       />
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500"
+                      />
                     </div>
                     <div className="md:w-3/5 p-6 md:p-8 flex flex-col justify-center">
-                      <span className={`text-[10px] ${project.tagColor} mb-3 font-mono uppercase tracking-widest`}>{project.tag}</span>
                       <h2 className="font-bold text-2xl text-white group-hover:text-blue-400 transition-colors mb-4">{project.title}</h2>
                       <p className="text-[#AAA] text-sm leading-relaxed">{project.description}</p>
                     </div>
