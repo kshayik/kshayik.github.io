@@ -90,7 +90,7 @@ const projects: Project[] = [
       'Performance Metrics: Successfully achieved and documented a highly reliable actuation efficiency ranging between 80% and 90%.',
       'Cost-Effective Prototyping: Demonstrated that multi-filament FDM (Fused Deposition Modeling) can be utilized to create accessible, low-cost smart materials for robotic end-effectors and deployable structures.'
     ],
-    visualType: 'csv',
+    visualType: 'pdf',
   }
 ];
 
@@ -121,7 +121,7 @@ export default function App() {
               <div className="absolute bottom-2 right-2 bg-black/70 px-2 py-1 text-[9px] text-[#AAA] rounded font-mono border border-[#444] pointer-events-none">Knee Mechanism CAD</div>
             </div>
             <div className="w-full h-64 bg-[#151719] rounded border border-[#333] relative overflow-hidden flex flex-col items-center justify-center">
-              <StlViewer folder="knee_actuator" />
+              <StlViewer folder="knee_actuator" cameraPosition={[150, 150, 150]} modelRotation={[-Math.PI / 2, 0, 0]} />
               <div className="absolute bottom-2 right-2 bg-black/70 px-2 py-1 text-[9px] text-[#AAA] rounded font-mono border border-[#444] pointer-events-none">Knee Actuator CAD</div>
             </div>
           </div>
@@ -169,22 +169,21 @@ export default function App() {
             </div>
           </div>
         );
-      case 'csv':
+      case 'pdf':
         return (
-          <div className="w-full grid grid-cols-1 gap-4">
-            <div className="bg-[#151719] rounded border border-[#333] flex flex-col items-center justify-center p-6 text-center">
-              <FileSpreadsheet className="text-purple-500 mb-3" size={24} />
-              <span className="block text-2xl font-bold text-white mb-1 tracking-tight">85% - 90%</span>
-              <span className="text-[9px] text-[#888] uppercase tracking-widest font-bold">Actuation Efficiency</span>
+          <div className="w-full h-[500px] bg-[#151719] rounded border border-[#333] flex flex-col overflow-hidden">
+            <div className="flex justify-between items-center px-4 py-3 bg-[#1A1C1E] border-b border-[#333]">
+              <span className="text-xs font-bold text-[#AAA] tracking-widest uppercase">Research Paper</span>
+              <a 
+                href="/4d_printing_research.pdf" 
+                download="4D_Printed_Polymers_Research.pdf" 
+                className="flex items-center gap-2 text-[10px] text-purple-400 hover:text-purple-300 transition-colors border border-purple-500/30 px-3 py-1 rounded bg-purple-900/20 hover:bg-purple-900/40"
+              >
+                <Download size={12} />
+                DOWNLOAD PDF
+              </a>
             </div>
-            <div className="bg-[#151719] rounded border border-[#333] flex flex-col items-center justify-center p-6 text-center">
-              <div className="flex gap-2 mb-3">
-                <span className="bg-[#222] px-2 py-1 rounded text-[10px] text-white border border-[#444] font-mono">PLA</span>
-                <span className="bg-[#222] px-2 py-1 rounded text-[10px] text-white border border-[#444] font-mono">TPU</span>
-              </div>
-              <span className="block text-lg font-bold text-white mb-1 tracking-tight">Composite Blend</span>
-              <span className="text-[9px] text-[#888] uppercase tracking-widest font-bold">Material Analysis</span>
-            </div>
+            <iframe src="/4d_printing_research.pdf" className="w-full flex-1 border-none bg-white" title="Research Paper" />
           </div>
         );
       default:

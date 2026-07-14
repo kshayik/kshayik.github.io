@@ -26,7 +26,15 @@ function ModelPart({ url, idx }: { url: string, idx: number }) {
   );
 }
 
-export default function StlViewer({ folder }: { folder: string }) {
+export default function StlViewer({ 
+  folder,
+  cameraPosition = [0, 0, 150],
+  modelRotation = [0, 0, 0]
+}: { 
+  folder: string,
+  cameraPosition?: [number, number, number],
+  modelRotation?: [number, number, number]
+}) {
   const [files, setFiles] = useState<string[]>([]);
   const [error, setError] = useState(false);
 
@@ -47,10 +55,10 @@ export default function StlViewer({ folder }: { folder: string }) {
 
   return (
     <div className="w-full h-full cursor-move bg-[#c8d0d5]">
-      <Canvas shadows camera={{ position: [0, 0, 150], fov: 50 }}>
+      <Canvas shadows camera={{ position: cameraPosition, fov: 50 }}>
         <Suspense fallback={<Html center><div className="text-xs text-blue-400 whitespace-nowrap bg-black/80 px-3 py-1.5 rounded border border-[#333]">Loading Assembly...</div></Html>}>
           <Stage environment="city" intensity={0.5}>
-            <Center>
+            <Center rotation={modelRotation}>
               {files.map((file, idx) => (
                 <ModelPart key={idx} url={`/assets/models/${folder}/${file}`} idx={idx} />
               ))}
