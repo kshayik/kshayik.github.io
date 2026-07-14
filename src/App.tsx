@@ -5,6 +5,7 @@
 
 import { useState } from 'react';
 import { ArrowLeft, Box, LineChart, FileSpreadsheet, Mail, User, Linkedin, Check, Download, FileText } from 'lucide-react';
+import StlViewer from './components/StlViewer';
 
 type Project = {
   id: string;
@@ -71,7 +72,7 @@ const projects: Project[] = [
       'Cross-Functional Leadership: Managed cross-functional integration between mechanical and electrical sub-teams, specifically coordinating the sourcing and packaging of motor controllers.',
       'Procurement & Supply Chain: Spearheaded component procurement, establishing technical requirements and liaising with suppliers such as Robu.in and Robokits India.'
     ],
-    visualType: 'plot',
+    visualType: 'steering',
   },
   {
     id: '4dprinting',
@@ -114,12 +115,15 @@ export default function App() {
     switch (type) {
       case '3d':
         return (
-          <div className="w-full h-64 bg-[#151719] rounded border border-[#333] relative overflow-hidden flex flex-col items-center justify-center p-4">
-            <div className="w-16 h-16 border-2 border-dashed border-blue-500 rounded flex items-center justify-center mb-4 bg-blue-500/10">
-              <Box className="text-blue-500" size={24} />
+          <div className="flex flex-col gap-4">
+            <div className="w-full h-64 bg-[#151719] rounded border border-[#333] relative overflow-hidden flex flex-col items-center justify-center">
+              <StlViewer folder="knee_mechanism" />
+              <div className="absolute bottom-2 right-2 bg-black/70 px-2 py-1 text-[9px] text-[#AAA] rounded font-mono border border-[#444] pointer-events-none">Knee Mechanism CAD</div>
             </div>
-            <span className="text-[10px] font-mono text-[#555] mb-2">assets/models/quadruped_chassis.gltf</span>
-            <span className="text-xs text-blue-400 font-medium text-center">Interactive 3D Viewer<br />(Requires GLTF Model)</span>
+            <div className="w-full h-64 bg-[#151719] rounded border border-[#333] relative overflow-hidden flex flex-col items-center justify-center">
+              <StlViewer folder="knee_actuator" />
+              <div className="absolute bottom-2 right-2 bg-black/70 px-2 py-1 text-[9px] text-[#AAA] rounded font-mono border border-[#444] pointer-events-none">Knee Actuator CAD</div>
+            </div>
           </div>
         );
       case 'code':
@@ -134,6 +138,13 @@ export default function App() {
             <div className="text-[#CCC] ml-4">d = math.sqrt(x**2 + y**2)</div>
             <div className="text-[#CCC] ml-4 mt-1">theta2 = math.acos(<br />&nbsp;&nbsp;(d**2 + h**2 - L1**2 - L2**2)<br />&nbsp;&nbsp;/ (-2*L1*L2)<br />)</div>
             <div className="text-[#CCC] ml-4 mt-2 text-purple-400">return <span className="text-[#CCC]">(phi, theta2)</span></div>
+          </div>
+        );
+      case 'steering':
+        return (
+          <div className="w-full h-64 bg-[#151719] rounded border border-[#333] relative overflow-hidden flex flex-col items-center justify-center">
+            <StlViewer folder="steering_cad" />
+            <div className="absolute bottom-2 right-2 bg-black/70 px-2 py-1 text-[9px] text-[#AAA] rounded font-mono border border-[#444] pointer-events-none">Interactive 3D Viewer</div>
           </div>
         );
       case 'plot':
@@ -186,7 +197,7 @@ export default function App() {
       {/* Top Navigation Bar */}
       <nav className="h-14 border-b border-[#333] flex items-center px-6 justify-between bg-[#151719] fixed w-full top-0 z-50">
         <div className="flex items-center gap-4">
-          <span className="font-bold tracking-tighter text-blue-400 text-xl">KSHAYIK'S PORTFOLIO</span>
+          <span className="font-bold tracking-tighter text-blue-500 text-xl">KSHAYIK'S PORTFOLIO</span>
         </div>
         <div className="hidden md:flex gap-6 text-xs font-medium uppercase tracking-widest text-[#AAA]">
           <span
@@ -292,11 +303,11 @@ export default function App() {
               </div>
 
               <h1 className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-tight">Kshayik Champawat</h1>
-              <h2 className="text-sm md:text-base text-blue-500 font-mono mb-4">Mechanical Engineering | BITS Pilani</h2>
+              <h2 className="text-sm md:text-base text-blue-400 font-mono mb-4">Mechanical Engineering | BITS Pilani</h2>
 
               <div className="text-sm md:text-base text-[#AAA] leading-relaxed mb-4 max-w-2xl space-y-3 text-left">
                 <p>
-                  Hi there, welcome to my space! My name is Kshayik. As a mechanical engineer from BITS Pilani, Goa, my true passion lies in robotics and automotive design. I love the entire process of building robots, bringing them to life, and working through complex challenges.
+                  Hi there, welcome to my space! I’m Kshayik, a robotics and automobile enthusiast. I’m a mechanical engineer from BITS Pilani, Goa, and I’m all about building robots, watching them move, and cracking tough problems.
                 </p>
                 <p>
                   When I'm not building things, you can catch me swimming in sweetwater lakes, playing football, watching movies, or gaming (always up for FIFA ). Enjoy taking a look around!
