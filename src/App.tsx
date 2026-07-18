@@ -37,7 +37,7 @@ const projects: Project[] = [
       'Optimization: Conducted extensive FEA (Finite Element Analysis) using ANSYS to optimize the strength-to-weight ratio.',
       'Dynamic Load Handling: Simulated peak impact loads on the chassis joints during dynamic locomotion to eliminate stress concentrations and prevent mechanical failure.'
     ],
-    visualType: '3d',
+    visualType: 'none',
   },
   {
     id: 'spiderbot',
@@ -114,18 +114,7 @@ export default function App() {
   const renderVisualization = (type: string) => {
     switch (type) {
       case '3d':
-        return (
-          <div className="flex flex-col gap-4">
-            <div className="w-full h-64 bg-[#151719] rounded border border-[#333] relative overflow-hidden flex flex-col items-center justify-center">
-              <StlViewer folder="knee_mechanism" />
-              <div className="absolute bottom-2 right-2 bg-black/70 px-2 py-1 text-[9px] text-[#AAA] rounded font-mono border border-[#444] pointer-events-none">Knee Mechanism CAD</div>
-            </div>
-            <div className="w-full h-64 bg-[#151719] rounded border border-[#333] relative overflow-hidden flex flex-col items-center justify-center">
-              <StlViewer folder="knee_actuator" cameraPosition={[150, 150, 150]} modelRotation={[-Math.PI / 2, 0, 0]} />
-              <div className="absolute bottom-2 right-2 bg-black/70 px-2 py-1 text-[9px] text-[#AAA] rounded font-mono border border-[#444] pointer-events-none">Knee Actuator CAD</div>
-            </div>
-          </div>
-        );
+        return null;
       case 'code':
         return (
           <div className="w-full p-4 bg-[#0A0C0E] rounded border border-[#333] font-mono text-xs overflow-x-auto">
@@ -257,13 +246,37 @@ export default function App() {
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
                 {/* Main Content */}
-                <div className="lg:col-span-2 space-y-8">
+                <div className={`${activeProject.visualType === 'none' || renderVisualization(activeProject.visualType) === null ? 'lg:col-span-3' : 'lg:col-span-2'} space-y-8`}>
                   <div>
                     <h3 className="text-[11px] font-bold uppercase tracking-widest text-[#555] mb-4 border-b border-[#333] pb-2">Project Overview</h3>
-                    <p className="text-sm text-[#CCC] leading-relaxed">
+                    <p className="text-sm text-[#CCC] leading-relaxed mb-4">
                       {activeProject.details}
                     </p>
+                    {activeProject.id === 'quadruped' && (
+                      <>
+                        <p className="text-sm text-[#CCC] leading-relaxed mb-6">
+                          The previous knee mechanism relied on a ball screw and linear rail, which added significant weight to the robot; consequently, we developed a new mechanism to address this.
+                        </p>
+                        <div className="w-full h-[500px] bg-[#151719] rounded border border-[#333] relative overflow-hidden flex flex-col items-center justify-center mb-4">
+                          <StlViewer folder="knee_mechanism" cameraPosition={[102.7, -371.5, -4.5]} />
+                          <div className="absolute bottom-2 right-2 bg-black/70 px-2 py-1 text-[9px] text-[#AAA] rounded font-mono border border-[#444] pointer-events-none">Knee Mechanism CAD</div>
+                        </div>
+                      </>
+                    )}
                   </div>
+
+                  {activeProject.id === 'quadruped' && (
+                    <div>
+                      <h3 className="text-[11px] font-bold uppercase tracking-widest text-[#555] mb-4 border-b border-[#333] pb-2">Knee Actuator</h3>
+                      <p className="text-sm text-[#CCC] leading-relaxed mb-6">
+                        For the knee mechanism, we utilized an EaglePower LA 8308 motor paired with a custom planetary gearbox; to minimize weight, we replaced standard metal gears with PA6-GF gears.
+                      </p>
+                      <div className="w-full h-[500px] bg-[#151719] rounded border border-[#333] relative overflow-hidden flex flex-col items-center justify-center mb-4">
+                        <StlViewer folder="knee_actuator" cameraPosition={[150, 150, 150]} modelRotation={[-Math.PI / 2, 0, 0]} />
+                        <div className="absolute bottom-2 right-2 bg-black/70 px-2 py-1 text-[9px] text-[#AAA] rounded font-mono border border-[#444] pointer-events-none">Knee Actuator CAD</div>
+                      </div>
+                    </div>
+                  )}
 
                   <div>
                     <h3 className="text-[11px] font-bold uppercase tracking-widest text-[#555] mb-4 border-b border-[#333] pb-2">Key Engineering Contributions</h3>
@@ -285,10 +298,12 @@ export default function App() {
                 </div>
 
                 {/* Data Visualization Sidebar */}
-                <div className="lg:col-span-1">
-                  <h3 className="text-[11px] font-bold uppercase tracking-widest text-[#555] mb-4 border-b border-[#333] pb-2">Data & Models</h3>
-                  {renderVisualization(activeProject.visualType)}
-                </div>
+                {activeProject.visualType !== 'none' && renderVisualization(activeProject.visualType) !== null && (
+                  <div className="lg:col-span-1">
+                    <h3 className="text-[11px] font-bold uppercase tracking-widest text-[#555] mb-4 border-b border-[#333] pb-2">Data & Models</h3>
+                    {renderVisualization(activeProject.visualType)}
+                  </div>
+                )}
               </div>
             </div>
           </main>
