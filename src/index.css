@@ -2,4 +2,5 @@
 
 html {
   font-size: 150%;
+  scroll-behavior: smooth;
 }
