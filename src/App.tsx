@@ -4,7 +4,7 @@
  */
 
 import { useState } from 'react';
-import { ArrowLeft, Box, LineChart, FileSpreadsheet, Mail, User, Linkedin, Check, Download, FileText } from 'lucide-react';
+import { ArrowLeft, Box, LineChart, FileSpreadsheet, Mail, User, Linkedin, Check, Download, FileText, ExternalLink } from 'lucide-react';
 import StlViewer from './components/StlViewer';
 
 type Project = {
@@ -23,58 +23,6 @@ type Project = {
 
 const projects: Project[] = [
   {
-    id: 'quadruped',
-    title: 'Quadruped Robot',
-    tag: 'GLTF ENABLED',
-    tagColor: 'text-blue-400',
-    tagBg: 'bg-blue-900/30',
-    tagBorder: 'border-blue-500/30',
-    image: '/quadruped.png',
-    description: 'Custom chassis design and structural analysis for a highly dynamic quadruped robot.',
-    details: `In the pursuit of developing a robust legged locomotion platform, I designed a custom chassis for a quadruped robot with a strict focus on structural architecture. The primary objective was to engineer a frame capable of withstanding the complex, multi-directional dynamic forces generated during various gaits, such as trotting and bounding.`,
-    bullets: [
-      'Structural Architecture: Conceptualized and designed the core frame in SolidWorks, ensuring adequate housing for actuators while maintaining a low center of gravity.',
-      'Optimization: Conducted extensive FEA (Finite Element Analysis) using ANSYS to optimize the strength-to-weight ratio.',
-      'Dynamic Load Handling: Simulated peak impact loads on the chassis joints during dynamic locomotion to eliminate stress concentrations and prevent mechanical failure.'
-    ],
-    visualType: 'none',
-  },
-  {
-    id: 'spiderbot',
-    title: 'Spiderbot (Hexapod)',
-    tag: 'CODE MODULE',
-    tagColor: 'text-amber-400',
-    tagBg: 'bg-amber-900/30',
-    tagBorder: 'border-amber-500/30',
-    image: '/spiderbot.jpg',
-    description: 'Development of hexapod leg mechanisms focusing on dynamic forces and inverse kinematics.',
-    details: `This project involved the mechanical design and kinematic modeling of a leg mechanism for a hexapod robot ("Spiderbot"). The core challenge lay in managing the dynamic forces exerted on the joints during multi-legged, alternating tripod gaits, ensuring smooth and efficient locomotion.`,
-    bullets: [
-      'Mechanism Design: Developed a multi-DOF (Degree of Freedom) leg assembly optimized for maximum workspace and minimal torque requirements at the servo joints.',
-      'Dynamic Analysis: Analyzed the dynamic forces and payload distribution across the legs during various phases of the walking cycle.',
-      'Mathematical Modeling: Implemented inverse kinematics equations to translate desired foot-tip coordinates into precise joint angles.'
-    ],
-    visualType: 'code',
-  },
-  {
-    id: 'gigawatt',
-    title: 'Formula Electric Car',
-    tag: 'PLOTLY INTERACTIVE',
-    tagColor: 'text-green-400',
-    tagBg: 'bg-green-900/30',
-    tagBorder: 'border-green-500/30',
-    image: '/formula.jpg',
-    description: 'Vehicle Dynamics Head for Formula Bharat 25. Designed brake assemblies and steering geometry.',
-    details: `As the Vehicle Dynamics Head for Team Gigawatt, I led the dynamic design and suspension architecture for our Formula Electric vehicle competing in Formula Bharat 25. My role required a rigorous balance of mechanical design, kinematic analysis, and project management to deliver a highly competitive racing platform.`,
-    bullets: [
-      'Steering Geometry & Kinematics: Designed the complete steering geometry, optimizing Ackermann angles, caster, and camber curves to maximize tire contact patch during high-G cornering.',
-      'Brake Assemblies: Engineered lightweight, high-performance brake assemblies capable of dissipating thermal loads efficiently under extreme track conditions.',
-      'Cross-Functional Leadership: Managed cross-functional integration between mechanical and electrical sub-teams, specifically coordinating the sourcing and packaging of motor controllers.',
-      'Procurement & Supply Chain: Spearheaded component procurement, establishing technical requirements and liaising with suppliers such as Robu.in and Robokits India.'
-    ],
-    visualType: 'steering',
-  },
-  {
     id: '4dprinting',
     title: '4D Printing of Polymers',
     tag: 'CSV ANALYSIS',
@@ -91,6 +39,58 @@ const projects: Project[] = [
       'Cost-Effective Prototyping: Demonstrated that multi-filament FDM (Fused Deposition Modeling) can be utilized to create accessible, low-cost smart materials for robotic end-effectors and deployable structures.'
     ],
     visualType: 'pdf',
+  },
+  {
+    id: 'quadruped',
+    title: 'Quadruped Robot',
+    tag: 'GLTF ENABLED',
+    tagColor: 'text-blue-400',
+    tagBg: 'bg-blue-900/30',
+    tagBorder: 'border-blue-500/30',
+    image: '/quadruped.png',
+    description: 'Custom chassis and knee mechanism design for a student built quadruped robot.',
+    details: `In the pursuit of developing a robust legged locomotion platform, I designed a custom chassis for a quadruped robot with a strict focus on structural architecture. The primary objective was to engineer a frame capable of withstanding the complex, multi-directional dynamic forces generated during various gaits, such as trotting and bounding.`,
+    bullets: [
+      'Structural Architecture: Conceptualized and designed the core frame in SolidWorks, ensuring adequate housing for actuators while maintaining a low center of gravity.',
+      'Optimization: Conducted extensive FEA (Finite Element Analysis) using ANSYS to optimize the strength-to-weight ratio.',
+      'Dynamic Load Handling: Calculated peak loads on the chassis joints during dynamic locomotion to eliminate stress concentrations and prevent mechanical failure.'
+    ],
+    visualType: 'none',
+  },
+  {
+    id: 'gigawatt',
+    title: 'Formula Electric Car',
+    tag: 'PLOTLY INTERACTIVE',
+    tagColor: 'text-green-400',
+    tagBg: 'bg-green-900/30',
+    tagBorder: 'border-green-500/30',
+    image: '/formula.jpg',
+    description: 'Vehicle Dynamics Head for team gigawatt a formula student team. Designed brake assemblies and steering geometry.',
+    details: `As the Vehicle Dynamics Head for Team Gigawatt, I led the steering design and manufacturing for our Formula Electric vehicle competing in Formula Bharat 26. My role required a rigorous balance of mechanical design, kinematic analysis, and project management to deliver a highly competitive racing platform.`,
+    bullets: [
+      'Steering Geometry & Kinematics: Designed the complete steering geometry, optimizing Ackermann angles, caster, and camber curves to maximize tire contact patch during high-G cornering.',
+      'Brake Assemblies: Engineered lightweight, high-performance brake assemblies capable of dissipating thermal loads efficiently under extreme track conditions.',
+      'Cross-Functional Leadership: Managed cross-functional integration of vehicled dynamics with all other subsystems.',
+      'Procurement & Supply Chain: Spearheaded component procurement, establishing technical requirements and liaising with suppliers.'
+    ],
+    visualType: 'none',
+  },
+  {
+    id: 'spiderbot',
+    title: 'Spiderbot (Hexapod)',
+    tag: 'CODE MODULE',
+    tagColor: 'text-amber-400',
+    tagBg: 'bg-amber-900/30',
+    tagBorder: 'border-amber-500/30',
+    image: '/quadruped_photo.jpeg',
+    description: 'Development of hexapod leg mechanisms focusing on dynamic forces and structural rigidity.',
+    details: `This project involved the mechanical design and kinematic modeling of a leg mechanism for a hexapod robot ("Spiderbot"). The core challenge lay in managing the dynamic forces exerted on the joints during multi-legged, alternating tripod gaits, ensuring smooth and efficient locomotion.`,
+    bullets: [
+      'Mechanism Design: Developed a multi-DOF (Degree of Freedom) leg assembly optimized for maximum workspace and minimal torque requirements at the servo joints.',
+      'Dynamic Analysis: Analyzed the dynamic forces and payload distribution across the legs during various phases of the walking cycle.',
+      'Mathematical Modeling: Implemented inverse kinematics equations to translate desired foot-tip coordinates into precise joint angles.'
+    ],
+    visualType: 'code',
   }
 ];
 
@@ -129,13 +129,7 @@ export default function App() {
             <div className="text-[#CCC] ml-4 mt-2 text-purple-400">return <span className="text-[#CCC]">(phi, theta2)</span></div>
           </div>
         );
-      case 'steering':
-        return (
-          <div className="w-full h-64 bg-[#151719] rounded border border-[#333] relative overflow-hidden flex flex-col items-center justify-center">
-            <StlViewer folder="steering_cad" />
-            <div className="absolute bottom-2 right-2 bg-black/70 px-2 py-1 text-[9px] text-[#AAA] rounded font-mono border border-[#444] pointer-events-none">Interactive 3D Viewer</div>
-          </div>
-        );
+
       case 'plot':
         return (
           <div className="w-full h-64 bg-[#151719] rounded border border-[#333] flex flex-col p-4">
@@ -163,9 +157,9 @@ export default function App() {
           <div className="w-full h-[500px] bg-[#151719] rounded border border-[#333] flex flex-col overflow-hidden">
             <div className="flex justify-between items-center px-4 py-3 bg-[#1A1C1E] border-b border-[#333]">
               <span className="text-xs font-bold text-[#AAA] tracking-widest uppercase">Research Paper</span>
-              <a 
-                href="/4d_printing_research.pdf" 
-                download="4D_Printed_Polymers_Research.pdf" 
+              <a
+                href="/4d_printing_research.pdf"
+                download="4D_Printed_Polymers_Research.pdf"
                 className="flex items-center gap-2 text-[10px] text-purple-400 hover:text-purple-300 transition-colors border border-purple-500/30 px-3 py-1 rounded bg-purple-900/20 hover:bg-purple-900/40"
               >
                 <Download size={12} />
@@ -252,6 +246,43 @@ export default function App() {
                     <p className="text-sm text-[#CCC] leading-relaxed mb-4">
                       {activeProject.details}
                     </p>
+                    {activeProject.id === 'gigawatt' && (
+                      <>
+                        <div className="mb-8">
+                          <div className="w-full h-[500px] bg-[#151719] rounded border border-[#333] relative overflow-hidden flex flex-col items-center justify-center mb-2">
+                            <StlViewer folder="steering_cad" />
+                            <div className="absolute bottom-2 right-2 bg-black/70 px-2 py-1 text-[9px] text-[#AAA] rounded font-mono border border-[#444] pointer-events-none">Interactive 3D Viewer</div>
+                          </div>
+                          <p className="text-center text-xs text-[#888] italic mt-2">Assembly of steering system</p>
+                        </div>
+                        <div className="mb-8">
+                          <h3 className="text-[11px] font-bold uppercase tracking-widest text-[#555] mb-4 border-b border-[#333] pb-2">Kinematic Analysis Script</h3>
+                          <div className="bg-[#151719] rounded-md border border-[#333] p-4 overflow-x-auto mb-2">
+                            <pre className="text-xs text-[#569CD6] font-mono leading-relaxed">
+{`l=1650; %l= wheelbase of car
+w=1195.62; %t= trackwidth-kingpin offset
+d=150; %d= steering moment arm length
+a=linspace(26,36,10);%beta= steering moment arm angle in
+beta=(pi/180)*a;
+k=linspace(1,26,50);
+deltai=(pi/180)*a;
+
+syms deltao real;
+eq=sin(beta+deltai)+sin(beta-deltao)==(w/d)+sqrt(((w/d)-2*sin(beta)).^(2)-(cos(beta-deltao)-cos(beta+deltai)).^2);
+vpasolve (eq,deltao)`}
+                            </pre>
+                          </div>
+                          <p className="text-center text-xs text-[#888] italic mt-2">Code of Ackerman steering geometry</p>
+                        </div>
+                        <div className="mb-6">
+                          <h3 className="text-[11px] font-bold uppercase tracking-widest text-[#555] mb-4 border-b border-[#333] pb-2">Analysis Result</h3>
+                          <div className="w-full bg-[#151719] rounded border border-[#333] relative overflow-hidden flex flex-col items-center justify-center mb-2">
+                            <img src="/steering_analysis.png" alt="Steering Analysis Result" className="w-full h-auto object-cover opacity-90 hover:opacity-100 transition-opacity duration-300" />
+                          </div>
+                          <p className="text-center text-xs text-[#888] italic mt-2">Front suspension geometry</p>
+                        </div>
+                      </>
+                    )}
                     {activeProject.id === 'quadruped' && (
                       <>
                         <p className="text-sm text-[#CCC] leading-relaxed mb-6">
@@ -266,16 +297,31 @@ export default function App() {
                   </div>
 
                   {activeProject.id === 'quadruped' && (
-                    <div>
-                      <h3 className="text-[11px] font-bold uppercase tracking-widest text-[#555] mb-4 border-b border-[#333] pb-2">Knee Actuator</h3>
-                      <p className="text-sm text-[#CCC] leading-relaxed mb-6">
-                        For the knee mechanism, we utilized an EaglePower LA 8308 motor paired with a custom planetary gearbox; to minimize weight, we replaced standard metal gears with PA6-GF gears.
-                      </p>
-                      <div className="w-full h-[500px] bg-[#151719] rounded border border-[#333] relative overflow-hidden flex flex-col items-center justify-center mb-4">
-                        <StlViewer folder="knee_actuator" cameraPosition={[150, 150, 150]} modelRotation={[-Math.PI / 2, 0, 0]} />
-                        <div className="absolute bottom-2 right-2 bg-black/70 px-2 py-1 text-[9px] text-[#AAA] rounded font-mono border border-[#444] pointer-events-none">Knee Actuator CAD</div>
+                    <>
+                      <div>
+                        <h3 className="text-[11px] font-bold uppercase tracking-widest text-[#555] mb-4 border-b border-[#333] pb-2">Knee Actuator</h3>
+                        <p className="text-sm text-[#CCC] leading-relaxed mb-6">
+                          For the knee mechanism, we utilized an EaglePower LA 8308 motor paired with a custom planetary gearbox; to minimize weight, we replaced standard metal gears with PA6-GF gears.
+                        </p>
+                        <div className="w-full h-[500px] bg-[#151719] rounded border border-[#333] relative overflow-hidden flex flex-col items-center justify-center mb-4">
+                          <StlViewer folder="knee_actuator" cameraPosition={[150, 150, 150]} modelRotation={[-Math.PI / 2, 0, 0]} />
+                          <div className="absolute bottom-2 right-2 bg-black/70 px-2 py-1 text-[9px] text-[#AAA] rounded font-mono border border-[#444] pointer-events-none">Knee Actuator CAD</div>
+                        </div>
                       </div>
-                    </div>
+                      <div>
+                        <h3 className="text-[11px] font-bold uppercase tracking-widest text-[#555] mb-4 border-b border-[#333] pb-2">Simulation</h3>
+                        <div className="w-full bg-[#151719] rounded border border-[#333] relative overflow-hidden flex flex-col items-center justify-center mb-4">
+                          <video 
+                            src="/quadruped_video.mp4" 
+                            autoPlay 
+                            loop 
+                            muted 
+                            playsInline 
+                            className="w-full h-auto object-cover"
+                          />
+                        </div>
+                      </div>
+                    </>
                   )}
 
                   <div>
@@ -295,6 +341,20 @@ export default function App() {
                       })}
                     </ul>
                   </div>
+
+                  {activeProject.id === 'quadruped' && (
+                    <div className="mt-8 pt-6 border-t border-[#333]">
+                      <a 
+                        href="https://erc-bpgc.github.io/Quadruped/" 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#1A1D20] border border-[#333] hover:border-[#555] hover:bg-[#25282C] text-white text-sm font-medium rounded transition-colors w-full"
+                      >
+                        <ExternalLink size={16} className="text-blue-400" />
+                        View Full Project Documentation
+                      </a>
+                    </div>
+                  )}
                 </div>
 
                 {/* Data Visualization Sidebar */}

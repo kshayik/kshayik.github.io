@@ -6,6 +6,23 @@ import { useLoader } from '@react-three/fiber';
 
 function getPartColor(url: string) {
   const name = url.toLowerCase();
+  
+  // Steering specific colors
+  if (name.includes('momo qr')) {
+    if (name.includes('wheel-side assembly') || name.includes('sliding ring')) return '#B22222'; // Red Quick Release
+    if (name.includes('shaft mount')) return '#222222'; // Black mount
+    return '#555555'; // Grey for screws etc
+  }
+  if (name.includes('uvjoint') || name.includes('universal joint')) return '#8C7C6D'; // Bronze-ish U-joints
+  if (name.includes('steering shaft')) return '#7B8D9D'; // Bluish grey shafts
+  if (name.includes('steering wheel')) return '#666666'; // Grey steering wheel
+  if (name.includes('rack_new_asm') || name.includes('rackend') || name.includes('steerin-steering coupler')) {
+    if (name.includes('housing') || name.includes('cover') || name.includes('tube_new')) return '#A3A8AD'; // Light grey housing
+    if (name.includes('spur_gear')) return '#8C92AC';
+    return '#B0B5B9'; // Default silver for rack parts
+  }
+
+  // Original colors
   if (name.includes('coil')) return '#B87333'; // Copper
   if (name.includes('base')) return '#C5A059'; // Gold/Brass
   if (name.includes('planet') || name.includes('sun') || name.includes('gear')) return '#8C92AC'; // Bluish steel for gears
@@ -13,6 +30,7 @@ function getPartColor(url: string) {
   if (name.includes('casing') || name.includes('cover')) return '#5A5A5A'; // Medium grey casing
   if (name.includes('61815') || name.includes('bearing') || name.includes('shaft')) return '#B0B5B9'; // Silver for bearings/shafts
   if (name.includes('rotor') || name.includes('outrunner') || name.includes('stator')) return '#333333'; // Dark grey internals
+  
   return '#7A7A7A'; // Default grey
 }
 
