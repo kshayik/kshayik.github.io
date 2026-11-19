@@ -23,24 +23,6 @@ type Project = {
 
 const projects: Project[] = [
   {
-    id: '4dprinting',
-    title: '4D Printing of Polymers',
-    tag: 'CSV ANALYSIS',
-    tagColor: 'text-purple-400',
-    tagBg: 'bg-purple-900/30',
-    tagBorder: 'border-purple-500/30',
-    image: '/4dprinting.png',
-    description: 'Research on cost-effective 4D printing of pseudo-electrically actuated multi-filament shape memory polymers.',
-    details: `This project culminated in a comprehensive research paper exploring the intersection of additive manufacturing and advanced smart materials. I investigated the cost-effective 4D printing of pseudo-electrically actuated multi-filament shape memory polymers (SMPs), offering a novel approach to programmable material behaviors.`,
-    bullets: [
-      'Material Evaluation: Evaluated and benchmarked the thermal recovery rates of custom Polylactic Acid (PLA) and Thermoplastic Polyurethane (TPU) blends.',
-      'Actuation Methodology: Designed a pseudo-electrical actuation method, applying controlled currents to achieve precise thermal triggering of the shape memory effect.',
-      'Performance Metrics: Successfully achieved and documented a highly reliable actuation efficiency ranging between 80% and 90%.',
-      'Cost-Effective Prototyping: Demonstrated that multi-filament FDM (Fused Deposition Modeling) can be utilized to create accessible, low-cost smart materials for robotic end-effectors and deployable structures.'
-    ],
-    visualType: 'pdf',
-  },
-  {
     id: 'quadruped',
     title: 'Quadruped Robot',
     tag: 'GLTF ENABLED',
@@ -74,6 +56,24 @@ const projects: Project[] = [
       'Procurement & Supply Chain: Spearheaded component procurement, establishing technical requirements and liaising with suppliers.'
     ],
     visualType: 'none',
+  },
+  {
+    id: '4dprinting',
+    title: '4D Printing of Polymers',
+    tag: 'CSV ANALYSIS',
+    tagColor: 'text-purple-400',
+    tagBg: 'bg-purple-900/30',
+    tagBorder: 'border-purple-500/30',
+    image: '/4dprinting.png',
+    description: 'Research on cost-effective 4D printing of pseudo-electrically actuated multi-filament shape memory polymers.',
+    details: `This project culminated in a comprehensive research paper exploring the intersection of additive manufacturing and advanced smart materials. I investigated the cost-effective 4D printing of pseudo-electrically actuated multi-filament shape memory polymers (SMPs), offering a novel approach to programmable material behaviors.`,
+    bullets: [
+      'Material Evaluation: Evaluated and benchmarked the thermal recovery rates of custom Polylactic Acid (PLA) and Thermoplastic Polyurethane (TPU) blends.',
+      'Actuation Methodology: Designed a pseudo-electrical actuation method, applying controlled currents to achieve precise thermal triggering of the shape memory effect.',
+      'Performance Metrics: Successfully achieved and documented a highly reliable actuation efficiency ranging between 80% and 90%.',
+      'Cost-Effective Prototyping: Demonstrated that multi-filament FDM (Fused Deposition Modeling) can be utilized to create accessible, low-cost smart materials for robotic end-effectors and deployable structures.'
+    ],
+    visualType: 'pdf',
   },
   {
     id: 'spiderbot',
@@ -372,8 +372,8 @@ vpasolve (eq,deltao)`}
             {/* Dashboard Section */}
             <section id="dashboard" className="scroll-mt-14 min-h-[calc(100vh-3.5rem)] flex flex-col items-center justify-center text-center p-4 md:p-6 border-b border-[#333]">
               {/* Profile Photo */}
-              <div className="w-24 h-24 md:w-32 md:h-32 rounded-full border-4 border-[#222] bg-[#151719] flex items-center justify-center mb-3 shadow-xl relative overflow-hidden group cursor-pointer hover:border-[#444] transition-all">
-                <img src="/profile.jpg" alt="Profile" className="w-full h-full object-cover" />
+              <div className="w-36 h-36 md:w-44 md:h-44 rounded-full border-4 border-[#222] bg-[#151719] flex items-center justify-center mb-4 shadow-xl relative overflow-hidden group cursor-pointer hover:border-[#444] transition-all">
+                <img src="/profile.jpg" alt="Profile" className="w-full h-full object-cover object-center" />
               </div>
 
               <h1 className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-tight">Kshayik Champawat</h1>
