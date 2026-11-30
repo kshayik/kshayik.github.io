@@ -1,90 +1,91 @@
-import React, { useEffect, useState, Suspense } from 'react';
+import React, { Component, ReactNode, Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Stage, Center, Html } from '@react-three/drei';
-import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
-import { useLoader } from '@react-three/fiber';
+import { OrbitControls, Stage, Center, Html, useGLTF } from '@react-three/drei';
 
-function getPartColor(url: string) {
-  const name = url.toLowerCase();
-  
-  // Steering specific colors
-  if (name.includes('momo qr')) {
-    if (name.includes('wheel-side assembly') || name.includes('sliding ring')) return '#B22222'; // Red Quick Release
-    if (name.includes('shaft mount')) return '#222222'; // Black mount
-    return '#555555'; // Grey for screws etc
+// ─── Error Boundary ───────────────────────────────────────────────────────────
+interface EBProps { children: ReactNode; fallback: ReactNode; }
+interface EBState { hasError: boolean; }
+class ErrorBoundary extends Component<EBProps, EBState> {
+  constructor(props: EBProps) {
+    super(props);
+    this.state = { hasError: false };
   }
-  if (name.includes('uvjoint') || name.includes('universal joint')) return '#8C7C6D'; // Bronze-ish U-joints
-  if (name.includes('steering shaft')) return '#7B8D9D'; // Bluish grey shafts
-  if (name.includes('steering wheel')) return '#666666'; // Grey steering wheel
-  if (name.includes('rack_new_asm') || name.includes('rackend') || name.includes('steerin-steering coupler')) {
-    if (name.includes('housing') || name.includes('cover') || name.includes('tube_new')) return '#A3A8AD'; // Light grey housing
-    if (name.includes('spur_gear')) return '#8C92AC';
-    return '#B0B5B9'; // Default silver for rack parts
+  static getDerivedStateFromError() { return { hasError: true }; }
+  componentDidCatch(err: unknown) { console.error('[StlViewer]', err); }
+  render() {
+    return this.state.hasError ? this.props.fallback : this.props.children;
   }
-
-  // Original colors
-  if (name.includes('coil')) return '#B87333'; // Copper
-  if (name.includes('base')) return '#C5A059'; // Gold/Brass
-  if (name.includes('planet') || name.includes('sun') || name.includes('gear')) return '#8C92AC'; // Bluish steel for gears
-  if (name.includes('ring')) return '#151515'; // Black outer ring
-  if (name.includes('casing') || name.includes('cover')) return '#5A5A5A'; // Medium grey casing
-  if (name.includes('61815') || name.includes('bearing') || name.includes('shaft')) return '#B0B5B9'; // Silver for bearings/shafts
-  if (name.includes('rotor') || name.includes('outrunner') || name.includes('stator')) return '#333333'; // Dark grey internals
-  
-  return '#7A7A7A'; // Default grey
 }
 
-function ModelPart({ url, idx }: { url: string, idx: number }) {
-  const geom = useLoader(STLLoader, url);
-  const color = getPartColor(url);
+// ─── Loading spinner shown inside the dark container ─────────────────────────
+function LoadingSpinner() {
   return (
-    <mesh geometry={geom}>
-      <meshStandardMaterial color={color} roughness={0.4} metalness={0.6} />
-    </mesh>
+    <Html center>
+      <div style={{
+        display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10,
+        color: '#888', fontFamily: 'monospace', fontSize: 11,
+      }}>
+        <div style={{
+          width: 28, height: 28, border: '2px solid #333',
+          borderTop: '2px solid #3b82f6', borderRadius: '50%',
+          animation: 'spin 0.9s linear infinite',
+        }} />
+        <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
+        Loading assembly…
+      </div>
+    </Html>
   );
 }
 
-export default function StlViewer({ 
+// ─── GLB model ───────────────────────────────────────────────────────────────
+function GlbModel({
+  url,
+  rotation,
+}: {
+  url: string;
+  rotation: [number, number, number];
+}) {
+  const { scene } = useGLTF(url);
+  return <Center rotation={rotation}><primitive object={scene} /></Center>;
+}
+
+// ─── Fallback UI ──────────────────────────────────────────────────────────────
+function ViewerFallback({ message }: { message: string }) {
+  return (
+    <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-[#151719]">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#444" strokeWidth="1.5">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+      </svg>
+      <span className="text-xs text-[#555] font-mono text-center px-4">{message}</span>
+    </div>
+  );
+}
+
+// ─── Main component ────────────────────────────────────────────────────────────
+export default function StlViewer({
   folder,
   cameraPosition = [0, 0, 150],
-  modelRotation = [0, 0, 0]
-}: { 
-  folder: string,
-  cameraPosition?: [number, number, number],
-  modelRotation?: [number, number, number]
+  modelRotation = [0, 0, 0],
+}: {
+  folder: string;
+  cameraPosition?: [number, number, number];
+  modelRotation?: [number, number, number];
 }) {
-  const [files, setFiles] = useState<string[]>([]);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    fetch(`/assets/models/${folder}/files.json`)
-      .then(res => res.json())
-      .then(data => {
-        setFiles(data);
-      })
-      .catch(err => {
-        console.error(err);
-        setError(true);
-      });
-  }, []);
-
-  if (error) return <div className="w-full h-full flex items-center justify-center text-xs text-red-400">Failed to load models.</div>;
-  if (files.length === 0) return <div className="w-full h-full flex items-center justify-center text-xs text-blue-400">Initializing Viewer...</div>;
+  const glbUrl = `/assets/models/${folder}/assembly.glb`;
 
   return (
-    <div className="w-full h-full cursor-move bg-[#c8d0d5]">
-      <Canvas shadows camera={{ position: cameraPosition, fov: 50 }}>
-        <Suspense fallback={<Html center><div className="text-xs text-blue-400 whitespace-nowrap bg-black/80 px-3 py-1.5 rounded border border-[#333]">Loading Assembly...</div></Html>}>
-          <Stage environment="city" intensity={0.5}>
-            <Center rotation={modelRotation}>
-              {files.map((file, idx) => (
-                <ModelPart key={idx} url={`/assets/models/${folder}/${file}`} idx={idx} />
-              ))}
-            </Center>
-          </Stage>
-        </Suspense>
-        <OrbitControls makeDefault />
-      </Canvas>
-    </div>
+    <ErrorBoundary fallback={<ViewerFallback message="3D viewer encountered an error." />}>
+      <div className="w-full h-full cursor-move bg-[#c8d0d5]">
+        <Canvas shadows camera={{ position: cameraPosition, fov: 50 }}>
+          <Suspense fallback={<LoadingSpinner />}>
+            <Stage environment="city" intensity={0.5}>
+              <GlbModel url={glbUrl} rotation={modelRotation} />
+            </Stage>
+          </Suspense>
+          <OrbitControls makeDefault />
+        </Canvas>
+      </div>
+    </ErrorBoundary>
   );
 }

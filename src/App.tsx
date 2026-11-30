@@ -177,7 +177,7 @@ export default function App() {
   return (
     <div className="bg-[#0F1113] text-[#E0E0E0] w-full min-h-screen flex flex-col font-sans">
       {/* Top Navigation Bar */}
-      <nav className="h-14 border-b border-[#333] flex items-center px-6 justify-between bg-[#151719] fixed w-full top-0 z-50">
+      <nav className="h-14 border-b border-[#333] flex items-center px-6 justify-between bg-[#151719] md:fixed w-full top-0 z-50">
         <div className="flex items-center gap-4">
           <span className="font-bold tracking-tighter text-blue-500 text-xl">KSHAYIK'S PORTFOLIO</span>
         </div>
@@ -196,6 +196,12 @@ export default function App() {
           </span>
           <span
             className="cursor-pointer transition-colors hover:text-white"
+            onClick={() => { setActiveProject(null); setTimeout(() => scrollToSection('experience'), 100); }}
+          >
+            Experience
+          </span>
+          <span
+            className="cursor-pointer transition-colors hover:text-white"
             onClick={() => { setActiveProject(null); setTimeout(() => scrollToSection('resume'), 100); }}
           >
             Resume
@@ -209,7 +215,7 @@ export default function App() {
         </div>
       </nav>
 
-      <div className="flex flex-1 flex-col pt-14">
+      <div className="flex flex-1 flex-col md:pt-14">
         {activeProject ? (
           <main className="flex-1 p-6 bg-[#0F1113] min-h-[calc(100vh-3.5rem)]">
             <div className="max-w-4xl mx-auto pb-12">
@@ -391,30 +397,102 @@ vpasolve (eq,deltao)`}
 
             {/* Projects Section */}
             <section id="projects" className="scroll-mt-14 min-h-screen p-6 py-16 border-b border-[#333] flex flex-col items-center">
-              <h2 className="text-3xl font-bold text-white mb-10 text-center w-full">Projects</h2>
-              <div className="flex flex-col gap-10 w-full max-w-4xl mx-auto">
+              <h2 className="text-3xl font-bold text-white mb-3 text-center w-full">Projects</h2>
+              {/* Mobile-only tap hint */}
+              <p className="md:hidden text-xs text-[#666] mb-8 tracking-widest uppercase">Tap a project to explore</p>
+              <div className="hidden md:block mb-10 w-full" />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-5xl mx-auto">
                 {projects.map((project) => (
                   <div
                     key={project.id}
                     onClick={() => setActiveProject(project)}
-                    className="bg-[#151719] border border-[#333] rounded-lg overflow-hidden cursor-pointer group hover:border-[#666] transition-all duration-300 shadow-sm hover:shadow-lg flex flex-col md:flex-row min-h-[400px]"
+                    className="bg-[#151719] border border-[#333] rounded-lg overflow-hidden cursor-pointer group hover:border-[#666] transition-all duration-300 shadow-sm hover:shadow-lg flex flex-col"
                   >
-                    <div className="md:w-2/5 relative bg-[#0A0C0E] overflow-hidden min-h-[300px] md:min-h-full">
+                    <div className="relative bg-[#0A0C0E] overflow-hidden h-56">
                       <img
                         src={project.image}
                         alt={project.title}
                         className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500"
                       />
                     </div>
-                    <div className="md:w-3/5 p-6 md:p-8 flex flex-col justify-center">
-                      <h2 className="font-bold text-2xl text-white group-hover:text-blue-400 transition-colors mb-4">{project.title}</h2>
-                      <p className="text-[#AAA] text-sm leading-relaxed">{project.description}</p>
+                    <div className="p-5 flex flex-col flex-1">
+                      <h2 className="font-bold text-xl text-white group-hover:text-blue-400 transition-colors mb-3">{project.title}</h2>
+                      <p className="text-[#AAA] text-sm leading-relaxed flex-1">{project.description}</p>
+                      {/* View Project footer — mobile only */}
+                      <div className="md:hidden mt-4 pt-4 border-t border-[#2a2a2a] flex items-center justify-between">
+                        <span className="text-xs font-semibold tracking-widest uppercase text-[#555]">View Project</span>
+                        <span className="w-7 h-7 rounded-full border border-[#333] flex items-center justify-center">
+                          <ExternalLink size={13} className="text-[#555]" />
+                        </span>
+                      </div>
                     </div>
                   </div>
                 ))}
               </div>
             </section>
+            {/* Experience Section */}
+            <section id="experience" className="scroll-mt-14 p-6 py-16 border-b border-[#333] flex flex-col items-center">
+              <h2 className="text-3xl font-bold text-white mb-12 text-center w-full">Experience</h2>
+              <div className="w-full max-w-3xl mx-auto">
 
+                {/* Timeline */}
+                <div className="relative">
+                  {/* Vertical line */}
+                  <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-[#2a2a2a] -translate-x-1/2" />
+
+                  {/* ── U DOT ── */}
+                  <div className="relative flex flex-col md:flex-row md:justify-end mb-12 pl-6 md:pl-0 md:pr-[calc(50%+2rem)]">
+                    <div className="absolute left-0 md:left-1/2 top-1.5 w-3 h-3 rounded-full bg-blue-500 border-2 border-[#0F1113] -translate-x-1/2" />
+                    <div className="bg-[#151719] border border-[#333] rounded-lg p-5 hover:border-[#555] transition-all">
+                      <div className="flex items-start justify-between gap-4 mb-1">
+                        <h3 className="font-bold text-white text-base">Mechatronics Engineering Intern</h3>
+                        <span className="text-[10px] text-blue-400 font-mono whitespace-nowrap border border-blue-500/30 bg-blue-900/20 px-2 py-0.5 rounded">May 2026 – Jul 2026</span>
+                      </div>
+                      <p className="text-xs text-[#666] font-mono mb-3 uppercase tracking-wider">U DOT · Bengaluru, India</p>
+                      <ul className="space-y-1.5">
+                        <li className="text-sm text-[#AAA] flex items-start gap-2"><span className="text-blue-500 mt-0.5">▹</span>Designed and fabricated a custom testing rig to evaluate operational lifespan of servo motors.</li>
+                        <li className="text-sm text-[#AAA] flex items-start gap-2"><span className="text-blue-500 mt-0.5">▹</span>Engineered a sensorless feedback control method for servo motors, reducing system latency by 4 ms.</li>
+                        <li className="text-sm text-[#AAA] flex items-start gap-2"><span className="text-blue-500 mt-0.5">▹</span>Executed tribological wear analyses to identify the most durable material for sliding mechanisms.</li>
+                        <li className="text-sm text-[#AAA] flex items-start gap-2"><span className="text-blue-500 mt-0.5">▹</span>Managed procurement of critical materials and components for smooth project execution.</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* ── Vehicle Dynamics Lead ── */}
+                  <div className="relative flex flex-col md:flex-row md:justify-start mb-12 pl-6 md:pl-[calc(50%+2rem)]">
+                    <div className="absolute left-0 md:left-1/2 top-1.5 w-3 h-3 rounded-full bg-green-500 border-2 border-[#0F1113] -translate-x-1/2" />
+                    <div className="bg-[#151719] border border-[#333] rounded-lg p-5 hover:border-[#555] transition-all">
+                      <div className="flex items-start justify-between gap-4 mb-1">
+                        <h3 className="font-bold text-white text-base">Vehicle Dynamics Lead</h3>
+                        <span className="text-[10px] text-green-400 font-mono whitespace-nowrap border border-green-500/30 bg-green-900/20 px-2 py-0.5 rounded">Apr 2025 – Present</span>
+                      </div>
+                      <p className="text-xs text-[#666] font-mono mb-3 uppercase tracking-wider">Team Gigawatt · BITS Goa</p>
+                      <ul className="space-y-1.5">
+                        <li className="text-sm text-[#AAA] flex items-start gap-2"><span className="text-green-500 mt-0.5">▹</span>Mentored a core team of 12 members on vehicle dynamics fundamentals, CAD, and design standards.</li>
+                        <li className="text-sm text-[#AAA] flex items-start gap-2"><span className="text-green-500 mt-0.5">▹</span>Led the car from design stage through to a finished, working vehicle for competition.</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* ── Committee Member ── */}
+                  <div className="relative flex flex-col md:flex-row md:justify-end mb-12 pl-6 md:pl-0 md:pr-[calc(50%+2rem)]">
+                    <div className="absolute left-0 md:left-1/2 top-1.5 w-3 h-3 rounded-full bg-amber-500 border-2 border-[#0F1113] -translate-x-1/2" />
+                    <div className="bg-[#151719] border border-[#333] rounded-lg p-5 hover:border-[#555] transition-all">
+                      <div className="flex items-start justify-between gap-4 mb-1">
+                        <h3 className="font-bold text-white text-base">Committee Member</h3>
+                        <span className="text-[10px] text-amber-400 font-mono whitespace-nowrap border border-amber-500/30 bg-amber-900/20 px-2 py-0.5 rounded">Mar 2025 – Present</span>
+                      </div>
+                      <p className="text-xs text-[#666] font-mono mb-3 uppercase tracking-wider">Sandbox Innovation Lab · BITS Goa</p>
+                      <ul className="space-y-1.5">
+                        <li className="text-sm text-[#AAA] flex items-start gap-2"><span className="text-amber-500 mt-0.5">▹</span>Maintaining lab equipment including 3D printers, CNC machines, and hand tools.</li>
+                        <li className="text-sm text-[#AAA] flex items-start gap-2"><span className="text-amber-500 mt-0.5">▹</span>Managing timely procurement of components and materials for student innovation projects.</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </section>
             {/* Resume Section */}
             <section id="resume" className="scroll-mt-14 min-h-[50vh] p-6 py-16 flex flex-col items-center justify-center text-center border-b border-[#333]">
               <h2 className="text-3xl font-bold text-white mb-6">Resume</h2>
